@@ -78,7 +78,8 @@ import device_owner from "@/models/device_owner";
  *         description: Device owner not found
  */
 
-export async function GET(_, { params }) {
+export async function GET(_, context) {
+  const params = await context.params;
   try {
     await connectToMongoDB();
     const user_id = Number(params.id);
@@ -152,7 +153,8 @@ export async function GET(_, { params }) {
 //     );
 //   }
 // }
-export async function PUT(req, { params }) {
+export async function PUT(req, context) {
+  const params = await context.params;
   try {
     await connectToMongoDB();
     const { id } = params;
@@ -227,7 +229,8 @@ export async function PUT(req, { params }) {
 //     );
 //   }
 // }
-export async function DELETE(req, { params }) {
+export async function DELETE(req, context) {
+  const params = await context.params;
   try {
     await connectToMongoDB();
     const { id } = params;
