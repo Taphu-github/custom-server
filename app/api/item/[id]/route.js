@@ -3,7 +3,8 @@ import { connectToMongoDB } from "@/lib/mongodb";
 import Item from "@/models/item";
 
 // GET Item by id
-export async function GET(request, { params }) {
+export async function GET(request, context) {
+  const params = await context.params;
   try {
     const { id } = params;
     await connectToMongoDB();
@@ -21,7 +22,8 @@ export async function GET(request, { params }) {
 }
 
 // PATCH update Item
-export async function PATCH(request, { params }) {
+export async function PATCH(request, context) {
+  const params = await context.params;
   try {
     const { id } = params;
     const body = await request.json();
@@ -43,7 +45,8 @@ export async function PATCH(request, { params }) {
 }
 
 // DELETE Item
-export async function DELETE(request, { params }) {
+export async function DELETE(request, context) {
+  const params = await context.params;
   try {
     const { id } = params;
 

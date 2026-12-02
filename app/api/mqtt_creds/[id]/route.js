@@ -70,7 +70,8 @@ import MQTT_cred from "@/models/MQTT_cred";
  */
 
 
-export async function GET(_, { params }) {
+export async function GET(_, context) {
+  const params = await context.params;
   try {
     await connectToMongoDB();
     const mqtt = await MQTT_cred.findById(params.id);
@@ -95,7 +96,8 @@ export async function GET(_, { params }) {
   }
 }
 
-export async function PATCH(req, { params }) {
+export async function PATCH(req, context) {
+  const params = await context.params;
   try {
     await connectToMongoDB();
     const { id } = params; // Extract `id` from `params`
@@ -131,7 +133,8 @@ export async function PATCH(req, { params }) {
 
 
 
-export async function DELETE(req, { params }) {
+export async function DELETE(req, context) {
+  const params = await context.params;
   try {
     await connectToMongoDB(); // Ensure the connection is awaited
 

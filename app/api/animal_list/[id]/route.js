@@ -1,4 +1,5 @@
-export async function GET(_, { params }) {
+export async function GET(_, context) {
+  const params = await context.params;
     try {
 
         const { id } = params;
