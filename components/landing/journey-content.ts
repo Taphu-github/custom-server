@@ -60,11 +60,10 @@ export const MILESTONE_CARDS: MilestoneCard[] = [
     when: "2024–2025",
     tag: "Funded",
     title: "Funded field pilots",
-    text: "“Smart Solution for Human-Wildlife Conflicts: Implementing Animal Intrusion System”, funded by the Bhutan Foundation and co-financed by AMTC and CST, takes the enhanced system into the field at two pilot sites.",
+    text: "System enhancement and pilot implementation at two sites in Bhutan, funded by the Bhutan Foundation and co-financed by AMTC and CST.",
     image: "/milestones/zurphi.jpg",
     points: [
       { date: "September 2024", text: "Bhutan Foundation project begins" },
-      { date: "September 2025", text: "Enhanced AI-powered Dakzin System ready for the field" },
       { date: "September 2025", text: "Pilot implementation at Zurphi, Zhemgang and Beling, Trongsa" },
       { date: "December 2025", text: "Monitoring: farmers rate the benefits Excellent (Zurphi) and Good (Beling)" },
     ],
