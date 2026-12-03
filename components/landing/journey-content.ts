@@ -38,6 +38,8 @@ export const MILESTONE_CARDS: MilestoneCard[] = [
     image: "/milestones/idea-field.jpg",
     points: [
       { date: "2020", text: "Project conceptualised" },
+      { date: "June 2021 – June 2022", text: "Collaborated with two professors from the USA to start an AI-based AgriTech solution" },
+      { date: "September 2021", text: "Explored national collaborating partners, including the National Plant Protection Centre (NPPC), Department of Agriculture" },
       { date: "July 2022", text: "First prototype development started" },
     ],
   },
@@ -72,8 +74,8 @@ export const MILESTONE_CARDS: MilestoneCard[] = [
     id: "recognition",
     when: "2026",
     tag: "Recognition",
-    title: "Technology release & recognition",
-    text: "DakzinAI is put forward for technology release and showcased at national and regional forums.",
+    title: "Showcase & recognition",
+    text: "DakzinAI is reviewed by the Technology Release Committee, showcased at national and regional forums, and recognised with an award.",
     image: "/news/peoples-choice-award-2026.jpg",
     points: [
       { date: "May 2026", text: "Presented to the Technology Release Committee" },
