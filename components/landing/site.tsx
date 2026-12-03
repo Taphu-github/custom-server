@@ -3,7 +3,7 @@
 // Shared building blocks for the public Dakzin pages:
 // styles, header, footer, page hero, call-to-action band and the arrow icon.
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -215,6 +215,79 @@ const CSS = `
   .dz .cta h2 { font-size:26px; }
   .dz .step .num { font-size:48px; }
 }
+/* ───────── Animations & adaptive extras (look and content unchanged) ───────── */
+/* thin progress bar showing how far down the page you are */
+.dz .scroll-bar { position:fixed; left:0; top:0; height:3px; width:100%; transform-origin:0 50%; transform:scaleX(var(--sp,0)); z-index:100;
+  background:linear-gradient(90deg, #16A34A, #4ADE80); pointer-events:none; }
+/* hero text and page titles fade up on load */
+.dz .hero > div:first-child > *, .dz .ph-text > * { animation:dz-up .7s cubic-bezier(.2,.8,.2,1) both; }
+.dz .hero > div:first-child > *:nth-child(2), .dz .ph-text > *:nth-child(2) { animation-delay:.08s; }
+.dz .hero > div:first-child > *:nth-child(3), .dz .ph-text > *:nth-child(3) { animation-delay:.16s; }
+.dz .hero > div:first-child > *:nth-child(4), .dz .ph-text > *:nth-child(4) { animation-delay:.24s; }
+.dz .hero > div:first-child > *:nth-child(n+5), .dz .ph-text > *:nth-child(n+5) { animation-delay:.32s; }
+.dz .hero > div:last-child { animation:dz-in 1s .2s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes dz-up { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
+@keyframes dz-in { from { opacity:0; transform:scale(.96); } to { opacity:1; transform:none; } }
+/* banner photos drift in slowly */
+.dz .ph-banner .ph-bg { animation:dz-zoom 14s ease-out both; }
+@keyframes dz-zoom { from { transform:scale(1.08); } to { transform:scale(1); } }
+/* sections below the fold slide up as they come into view (added by script only) */
+.dz .rv { opacity:0; transform:translateY(26px); transition:opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); transition-delay:var(--rd,0s); }
+.dz .rv.in { opacity:1; transform:none; }
+/* gentle lift on cards */
+.dz .card, .dz .feature, .dz .group-item, .dz .partner, .dz .arch-item, .dz .pill-list li { transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.dz .card:hover, .dz .group-item:hover, .dz .partner:hover, .dz .arch-item:hover { transform:translateY(-4px); border-color:#86EFAC; box-shadow:0 14px 30px rgba(20,83,45,.12); }
+.dz .feature { transition:transform .25s ease; } .dz .feature:hover { transform:translateY(-3px); }
+.dz .member { transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.dz .member:hover { transform:translateY(-4px); }
+.dz .member .avatar img { transition:transform .4s ease; } .dz .member:hover .avatar img { transform:scale(1.08); }
+.dz .pill-list li:hover { transform:translateY(-2px); border-color:#86EFAC; }
+.dz .btn { transition:transform .2s ease, box-shadow .2s ease, background .2s ease; }
+.dz .btn:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(22,163,74,.3); }
+.dz .more svg { transition:transform .2s ease; } .dz .more:hover svg { transform:translateX(4px); }
+/* photos in stories zoom softly on hover */
+.dz .ns-img, .dz .road-pic, .dz .ps-pic { transition:transform .5s ease; }
+.dz .ns:hover .ns-img { transform:scale(1.02); }
+/* back-to-top button */
+.dz .to-top { position:fixed; right:18px; bottom:18px; z-index:90; width:46px; height:46px; border-radius:50%; border:0; cursor:pointer;
+  background:#14532D; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 24px rgba(0,0,0,.25);
+  opacity:0; transform:translateY(12px); pointer-events:none; transition:opacity .25s, transform .25s, background .2s; }
+.dz .to-top.show { opacity:1; transform:none; pointer-events:auto; }
+.dz .to-top:hover { background:#16A34A; }
+
+/* menu stays on screen at every size; phones get a menu button */
+/* header lets the menu bar stick to the top of the screen for the whole page */
+.dz .site-header { display:contents; }
+.dz .site-header > .page-hero { background:#90EE90; max-width:none; }
+.dz .nav-band { position:sticky; top:0; z-index:50; }
+.dz .menu-btn { display:none; }
+@media (max-width: 760px) {
+  .dz nav.top { grid-template-columns:1fr auto auto; grid-template-areas:"logo login menu"; padding-top:10px; padding-bottom:10px; }
+  .dz nav.top .nav-login { padding:8px 16px; }
+  .dz .menu-btn { grid-area:menu; display:inline-flex; align-items:center; justify-content:center; width:42px; height:42px; border-radius:12px;
+    border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.08); color:#fff; cursor:pointer; }
+  .dz .menu-btn span, .dz .menu-btn span::before, .dz .menu-btn span::after { display:block; width:18px; height:2px; border-radius:2px; background:currentColor; position:relative; transition:transform .25s, background .2s; }
+  .dz .menu-btn span::before, .dz .menu-btn span::after { content:""; position:absolute; left:0; }
+  .dz .menu-btn span::before { top:-6px; } .dz .menu-btn span::after { top:6px; }
+  .dz .menu-btn[aria-expanded="true"] span { background:transparent; }
+  .dz .menu-btn[aria-expanded="true"] span::before { transform:translateY(6px) rotate(45deg); }
+  .dz .menu-btn[aria-expanded="true"] span::after { transform:translateY(-6px) rotate(-45deg); }
+  .dz nav.top .nav-links { grid-column:1 / -1; grid-area:auto; flex-direction:column; align-items:stretch; gap:2px; overflow:hidden; max-height:0; transition:max-height .35s ease; }
+  .dz nav.top.open .nav-links { max-height:420px; padding-top:6px; }
+  .dz nav.top .nav-links a:not(.btn) { padding:12px 14px; border-radius:12px; font-size:17px; }
+  .dz nav.top .nav-links a:not(.btn)::after { display:none; }
+  .dz .logo { font-size:21px; }
+  /* team cards two per row on phones */
+  .dz .team { grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; }
+  .dz .member { padding:16px; }
+  .dz .avatar { width:72px; height:72px; font-size:24px; }
+  .dz .member h3 { font-size:16px; }
+  .dz .member p { font-size:14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dz *, .dz *::before, .dz *::after { animation:none !important; transition:none !important; }
+  .dz .rv { opacity:1; transform:none; }
+}
 `;
 
 /* ───────────── Icons ───────────── */
@@ -231,9 +304,11 @@ export function ArrowIcon() {
 
 function SiteNav() {
   const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [pathname]);
   return (
     <div className="nav-band">
-    <nav className="top" aria-label="Main">
+    <nav className={`top${open ? " open" : ""}`} aria-label="Main">
       <Link href="/" className="logo display">
         <Image src={logo} alt="" className="logo-img" priority />
         <span className="logo-text">
@@ -241,14 +316,17 @@ function SiteNav() {
           <small>Enabling human–wildlife coexistence in Bhutan</small>
         </span>
       </Link>
-      <div className="nav-links">
+      <div className="nav-links" id="dz-nav-links">
         {NAV.map((item) => (
-          <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>
+          <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={() => setOpen(false)}>
             {item.label}
           </Link>
         ))}
       </div>
       <Link href={LOGIN_PATH} className="btn btn-primary nav-login">Log in</Link>
+      <button type="button" className="menu-btn" aria-label="Menu" aria-expanded={open} aria-controls="dz-nav-links" onClick={() => setOpen((o) => !o)}>
+        <span />
+      </button>
     </nav>
     </div>
   );
@@ -258,7 +336,7 @@ function SiteFooter() {
   return (
     <footer>
       <div className="wrap base">
-        <span>© 2025 DakzinAI · {CONTACT.org}</span>
+        <span>© 2026 DakzinAI · {CONTACT.org}</span>
         <span>{CONTACT.email} · {CONTACT.place}</span>
       </div>
     </footer>
@@ -291,17 +369,70 @@ function usePreloadPhotos() {
   }, []);
 }
 
+// Blocks that slide up into view as the visitor scrolls. Only blocks that start below the
+// visible screen are animated, so nothing that is already on screen ever disappears.
+const REVEAL = "main .card, main .feature, main .group, main .member, main .partner, main .h2, main .hn li, main .ns, main .nf-feature, main .road-item, main .ps-card, main .site-node, main .hw-step, main .arch-fig, main .tm-head, main .about-top, main .pill-list li";
+
+function usePageMotion(rootRef: RefObject<HTMLDivElement>) {
+  const pathname = usePathname();
+  const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || typeof IntersectionObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const fold = window.innerHeight;
+    const els = Array.from(root.querySelectorAll<HTMLElement>(REVEAL)).filter((el) => el.getBoundingClientRect().top > fold);
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -6% 0px" });
+    els.forEach((el) => {
+      const i = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.style.setProperty("--rd", `${Math.min(i, 5) * 0.06}s`);
+      el.classList.add("rv");
+      io.observe(el);
+    });
+    // safety net: show everything after a while even if the observer never fires
+    const t = window.setTimeout(() => els.forEach((el) => el.classList.add("in")), 8000);
+    return () => { io.disconnect(); window.clearTimeout(t); };
+  }, [rootRef, pathname]);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        root?.style.setProperty("--sp", String(max > 0 ? Math.min(window.scrollY / max, 1) : 0));
+        setShowTop(window.scrollY > 600);
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
+  }, [rootRef]);
+
+  return showTop;
+}
+
 export function SiteShell({ hero, children }: { hero?: ReactNode; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
   usePreloadPhotos();
+  const showTop = usePageMotion(ref);
   return (
-    <div className="dz">
+    <div className="dz" ref={ref}>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      <div className="scroll-bar" aria-hidden="true" />
       <header className="site-header">
         <SiteNav />
         {hero}
       </header>
       <main className="dz-main">{children}</main>
       <SiteFooter />
+      <button type="button" className={`to-top${showTop ? " show" : ""}`} aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+      </button>
     </div>
   );
 }

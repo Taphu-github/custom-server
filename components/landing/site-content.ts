@@ -140,7 +140,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
 
 export const PARTNER_DETAILS: PartnerDetail[] = [
   { name: "College of Science and Technology (CST), Royal University of Bhutan", role: "Conceived and developed the system through its Information Technology Department." },
-  { name: "Agriculture Machinery and Technology Center (AMTC), Paro", role: "Collaborating partner and co-financier." },
+  { name: "Agriculture Machinery Centre (AMTC), Ministry of Agriculture and Livestock", role: "Collaborating partner and co-financier." },
   { name: "Department of Agriculture (DoA), Ministry of Agriculture and Livestock", role: "Government partner, Royal Government of Bhutan." },
   { name: "Bhutan Foundation, Thimphu", role: "Funder of the 2024–2025 project." },
 ];
@@ -202,7 +202,7 @@ export const TEAM_GROUPS: TeamGroup[] = [
 /* ───────────── Contact (footer and "Contact us" button) ───────────── */
 
 export const CONTACT = {
-  email: "[YOUR EMAIL]",
+  email: "tshetendorji.cst@rub.edu.bt",
   place: "Phuentsholing, Bhutan",
   org: "College of Science and Technology, RUB",
 };

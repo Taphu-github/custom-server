@@ -46,7 +46,7 @@ export const MILESTONE_CARDS: MilestoneCard[] = [
     when: "2023–2024",
     tag: "Prototypes",
     title: "Two prototypes",
-    text: "From a lab-based prototype to a second prototype built with AMTC Paro and tested with real animals.",
+    text: "From a lab-based prototype to a second prototype built with the Agriculture Machinery Centre (AMTC) and tested with real animals.",
     image: "/news/prototype-testing-amtc-2024.jpg",
     points: [
       { date: "June 2023", text: "First prototype (lab-based) released" },

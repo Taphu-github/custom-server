@@ -61,6 +61,7 @@ const CSS = `
 @media (min-width: 900px) { .dz .ny-year { position:sticky; top:24px; align-self:start; } }
 .dz .ny-list { list-style:none; margin:0; padding:0 0 0 28px; border-left:3px solid #BBF7D0; display:flex; flex-direction:column; gap:20px; }
 .dz .ny-list > li { position:relative; }
+@media (max-width: 640px) { .dz .ny-list { padding-left:18px; } .dz .ny-list > li::before { left:-27px; width:13px; height:13px; } .dz .ns { padding:18px; } .dz .ns-img { height:auto; aspect-ratio:16/10; } }
 .dz .ny-list > li::before { content:""; position:absolute; left:-37px; top:26px; width:15px; height:15px; border-radius:50%; background:var(--dz-primary); box-shadow:0 0 0 4px var(--dz-bg); }
 .dz .ns { background:#fff; border:1px solid var(--dz-line); border-radius:16px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; scroll-margin-top:24px; }
 .dz .ns h3 { margin:0; font-size:22px; line-height:1.25; }

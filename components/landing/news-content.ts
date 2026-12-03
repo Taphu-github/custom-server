@@ -41,7 +41,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     place: "Conference on Advancing Innovation in Human-Wildlife Coexistence",
     lead: "The DakzinAI team received the People’s Choice Award at the Regional Human-Wildlife Coexistence Conference, where participants, national and international experts, regional practitioners, local government leaders and community representatives voted for DakzinAI, a homegrown virtual-fencing innovation addressing a local challenge.",
     body: [
-      "The award recognises “DakzinAI: AI-powered Animal Intrusion Detection and Intervention System for Human-Wildlife Conflict Mitigation in Bhutan” as a technology innovation for reducing human-wildlife conflict and enabling coexistence. It has given the research team at the College of Science and Technology (CST), Royal University of Bhutan, and the Agriculture Machinery and Technology Centre (AMTC), Paro, renewed confidence and motivation to keep improving the technology until it reaches maturity and mass adoption in the field.",
+      "The award recognises “DakzinAI: AI-powered Animal Intrusion Detection and Intervention System for Human-Wildlife Conflict Mitigation in Bhutan” as a technology innovation for reducing human-wildlife conflict and enabling coexistence. It has given the research team at the College of Science and Technology (CST), Royal University of Bhutan, and the Agriculture Machinery Centre (AMTC), Ministry of Agriculture and Livestock, renewed confidence and motivation to keep improving the technology until it reaches maturity and mass adoption in the field.",
       "The team thanks WWF Bhutan for the opportunity to take part in the conference and showcase DakzinAI. The conference helped the team understand the complexity of human-wildlife coexistence, learn from best practices, and explore innovative approaches to preventing and mitigating conflict through shared responsibility among stakeholders in Bhutan and through regional collaboration. These insights will guide further enhancements to DakzinAI.",
       "The team also thanks the College management for its support, and all past and present research team members and everyone from CST, AMTC and the Bhutan Foundation who contributed. Together, they have helped DakzinAI grow from a proof of concept to pilot implementation in the field, and now to a technology recognised at a regional Human-Wildlife Coexistence Conference.",
     ],
@@ -49,7 +49,7 @@ export const NEWS_ITEMS: NewsItem[] = [
       { label: "Award", value: "People’s Choice Award" },
       { label: "Event", value: "Regional Human-Wildlife Coexistence Conference, 16–18 November 2026" },
       { label: "Opportunity provided by", value: "WWF Bhutan" },
-      { label: "Represented by", value: "CST, RUB and AMTC, Paro" },
+      { label: "Represented by", value: "CST, RUB and AMTC (Ministry of Agriculture and Livestock)" },
     ],
   },
   {
@@ -142,8 +142,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     category: "Development",
     image: "/news/prototype-testing-amtc-2024.jpg",
     title: "Prototype integrated and tested with real animals at AMTC",
-    place: "AMTC, Paro",
-    lead: "A significant milestone was achieved with the successful integration and testing of the AI-powered Animal Intrusion Detection System prototype with the existing Animal Repellent System prototype developed by the Agriculture Machinery and Technology Centre (AMTC), Paro.",
+    place: "Agriculture Machinery Centre (AMTC), Ministry of Agriculture and Livestock",
+    lead: "A significant milestone was achieved with the successful integration and testing of the AI-powered Animal Intrusion Detection System prototype with the existing Animal Repellent System prototype developed by the Agriculture Machinery Centre (AMTC), Ministry of Agriculture and Livestock.",
     body: [
       "Developed by the Department of Information Technology, College of Science and Technology (CST/RUB), in collaboration with AMTC under the Department of Agriculture, the system aims to mitigate human-wildlife conflict through intelligent animal detection and automated repellent mechanisms.",
       "The testing and demonstration coincided with the third project progress review, attended by AMTC management, engineers and researchers, the Wangdue District Agriculture Officer, and a Japan International Cooperation Agency (JICA) volunteer and IT expert. The District Agriculture Officer expressed strong interest in supporting future pilot implementation in Wangdue.",
