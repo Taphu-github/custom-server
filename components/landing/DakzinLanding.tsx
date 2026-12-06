@@ -142,7 +142,7 @@ export default function DakzinLanding() {
             <div>
               <p style={{ margin: "0 0 16px" }}>
                 Dakzin is developed by the IT Department of the College of Science and Technology,
-                Royal University of Bhutan, together with the Agriculture Machinery Centre (AMTC), Ministry of Agriculture and Livestock.
+                Royal University of Bhutan, together with the Agriculture Machinery and Technology Centre (AMTC), Department of Agriculture (DoA), Ministry of Agriculture and Livestock.
               </p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "0 32px" }}>
                 <MoreLink href="/about">Partners and team</MoreLink>

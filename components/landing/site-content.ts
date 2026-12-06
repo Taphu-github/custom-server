@@ -140,8 +140,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
 
 export const PARTNER_DETAILS: PartnerDetail[] = [
   { name: "College of Science and Technology (CST), Royal University of Bhutan", role: "Conceived and developed the system through its Information Technology Department." },
-  { name: "Agriculture Machinery Centre (AMTC), Ministry of Agriculture and Livestock", role: "Collaborating partner and co-financier." },
-  { name: "Department of Agriculture (DoA), Ministry of Agriculture and Livestock", role: "Government partner, Royal Government of Bhutan." },
+  { name: "Agriculture Machinery and Technology Centre (AMTC), Department of Agriculture (DoA), Ministry of Agriculture and Livestock", role: "Collaborating partner and co-financier." },
   { name: "Bhutan Foundation, Thimphu", role: "Funder of the 2024–2025 project." },
 ];
 
@@ -158,9 +157,9 @@ export const TEAM_GROUPS: TeamGroup[] = [
       { name: "Mr. Tsheten Dorji", role: "Project PI · Lecturer, CST", photo: "/team/tsheten-dorji.jpg" },
       { name: "Mr. Yeshi Jamtsho", role: "Project member · Lecturer, CST", photo: "/team/yeshi-jamtsho.jpg" },
       { name: "Mr. Jeevan Gurung", role: "Project member · Lecturer, CST", photo: "/team/jeevan-gurung.jpg" },
-      { name: "Nyingjay Metog Dorji", role: "Project member", photo: "/team/nyingjay-metog-dorji.jpg" },
-      { name: "Kezang Dema", role: "Project member", photo: "/team/kezang-dema.jpg" },
-      { name: "Ugyen Penjor", role: "Project member", photo: "/team/ugyen-penjor.jpg" },
+      { name: "Ms. Nyingjay Metog Dorji", role: "Project member · Assistant Lecturer, CST", photo: "/team/nyingjay-metog-dorji.jpg" },
+      { name: "Ms. Kezang Dema", role: "Project member · Lecturer, CST", photo: "/team/kezang-dema.jpg" },
+      { name: "Mr. Ugyen Penjor", role: "Project member · Assistant Lecturer, CST", photo: "/team/ugyen-penjor.jpg" },
     ],
   },
   {
@@ -173,29 +172,30 @@ export const TEAM_GROUPS: TeamGroup[] = [
       { name: "Mr. Karma Tshering", role: "Focal person · Junior Engineer, AMTC", photo: "/team/karma-tshering.jpg" },
       { name: "Mr. Thinley Dorji", role: "Project member · Assistant Engineer, AMTC", photo: "/team/thinley-dorji.jpg" },
       { name: "Mr. Namgay", role: "Project member · Executive Engineer, AMTC", photo: "/team/namgay.jpg" },
-      { name: "Mr. Jeevan Gurung", role: "Lecturer, CST", photo: "/team/jeevan-gurung.jpg" },
-      { name: "Mr. Tandin Phuntsho", role: "Software Engineer · CST IT graduate", photo: "/team/tandin-phuntsho.jpg" },
-      { name: "Mr. Pravaat Chhetri", role: "Software Engineer · CST IT graduate", photo: "/team/pravaat-chhetri.jpg" },
+      { name: "Mr. Jeevan Gurung", role: "Project member · Lecturer, CST", photo: "/team/jeevan-gurung.jpg" },
+      { name: "Mr. Tandin Phuntsho", role: "Project member · Software Engineer, CST IT graduate", photo: "/team/tandin-phuntsho.jpg" },
+      { name: "Mr. Pravaat Chhetri", role: "Project member · Software Engineer, CST IT graduate", photo: "/team/pravaat-chhetri.jpg" },
     ],
   },
   {
     title: "Final-year student project team (2023–2024)",
     members: [
-      { name: "Mr. Tsheten Dorji", role: "Project Supervisor · Lecturer", photo: "/team/tsheten-dorji.jpg" },
-      { name: "Mr. Tandin Phuntsho", role: "AIoT Developer", photo: "/team/tandin-phuntsho.jpg" },
-      { name: "Miss Pema Lhaden Wangchuk", role: "Team Leader & App Developer", photo: "/team/pema-lhaden-wangchuk.jpg" },
-      { name: "Miss Yeshi Tshomo", role: "Web Developer", photo: "/team/yeshi-tshomo.jpg" },
-      { name: "Mr. Karsel Dawa", role: "Data Engineer", photo: "/team/karsel-dawa.jpg" },
+      { name: "Mr. Tsheten Dorji", role: "Project Supervisor · Lecturer, CST", photo: "/team/tsheten-dorji.jpg" },
+      { name: "Mr. Kuenzang Thinley", role: "Co-guide · Lecturer, CST", photo: "/team/kuenzang-thinley.jpg" },
+      { name: "Mr. Tandin Phuntsho", role: "AIoT Developer · Final-year student, CST", photo: "/team/tandin-phuntsho.jpg" },
+      { name: "Ms. Pema Lhaden Wangchuk", role: "Team Leader & App Developer · Final-year student, CST", photo: "/team/pema-lhaden-wangchuk.jpg" },
+      { name: "Ms. Yeshi Tshomo", role: "Web Developer · Final-year student, CST", photo: "/team/yeshi-tshomo.jpg" },
+      { name: "Mr. Karsel Dawa", role: "Data Engineer · Final-year student, CST", photo: "/team/karsel-dawa.jpg" },
     ],
   },
   {
     title: "Final-year student project team (2022–2023): the team that conceived the idea",
     members: [
-      { name: "Mr. Tsheten Dorji", role: "Project Supervisor · Lecturer", photo: "/team/tsheten-dorji.jpg" },
-      { name: "Mr. Karma Wangchuk", role: "Co-guide · Lecturer", photo: "/team/karma-wangchuk.jpg" },
-      { name: "Tenzin Norzang", role: "Student team member", photo: "/team/tenzin-norzang.jpg" },
-      { name: "Thinley Jigme", role: "Student team member", photo: "/team/thinley-jigme.jpg" },
-      { name: "Sonam Deki", role: "Student team member", photo: "/team/sonam-deki.jpg" },
+      { name: "Mr. Tsheten Dorji", role: "Project Supervisor · Lecturer, CST", photo: "/team/tsheten-dorji.jpg" },
+      { name: "Mr. Karma Wangchuk", role: "Co-guide · Lecturer, CST", photo: "/team/karma-wangchuk.jpg" },
+      { name: "Mr. Tenzin Norzang", role: "Project member · Final-year student, CST", photo: "/team/tenzin-norzang.jpg" },
+      { name: "Mr. Thinley Jigme", role: "Project member · Final-year student, CST", photo: "/team/thinley-jigme.jpg" },
+      { name: "Ms. Sonam Deki", role: "Project member · Final-year student, CST", photo: "/team/sonam-deki.jpg" },
     ],
   },
 ];

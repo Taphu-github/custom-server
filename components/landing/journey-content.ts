@@ -38,7 +38,7 @@ export const MILESTONE_CARDS: MilestoneCard[] = [
     image: "/milestones/idea-field.jpg",
     points: [
       { date: "2020", text: "Project conceptualised" },
-      { date: "June 2021 – June 2022", text: "Collaborated with two professors from the USA to start an AI-based AgriTech solution" },
+      { date: "June 2021 – June 2022", text: "Collaborated with two professors from the USA to initiate an AI-based Animal Intrusion Detection System" },
       { date: "September 2021", text: "Explored national collaborating partners, including the National Plant Protection Centre (NPPC), Department of Agriculture" },
       { date: "July 2022", text: "First prototype development started" },
     ],
@@ -48,7 +48,7 @@ export const MILESTONE_CARDS: MilestoneCard[] = [
     when: "2023–2024",
     tag: "Prototypes",
     title: "Two prototypes",
-    text: "From a lab-based prototype to a second prototype built with the Agriculture Machinery Centre (AMTC) and tested with real animals.",
+    text: "From a lab-based prototype to a second prototype built with the Agriculture Machinery and Technology Centre (AMTC) and tested with real animals.",
     image: "/news/prototype-testing-amtc-2024.jpg",
     points: [
       { date: "June 2023", text: "First prototype (lab-based) released" },
@@ -78,7 +78,7 @@ export const MILESTONE_CARDS: MilestoneCard[] = [
     text: "DakzinAI is reviewed by the Technology Release Committee, showcased at national and regional forums, and recognised with an award.",
     image: "/news/peoples-choice-award-2026.jpg",
     points: [
-      { date: "May 2026", text: "Presented to the Technology Release Committee" },
+      { date: "May 2026", text: "Presented to the Technology Release Committee, Department of Agriculture, MoAL" },
       { date: "June 2026", text: "Showcased at RUB's 23rd Foundation Day" },
       { date: "November 2026", text: "Won the People’s Choice Award at the Regional Human-Wildlife Coexistence Conference" },
     ],
