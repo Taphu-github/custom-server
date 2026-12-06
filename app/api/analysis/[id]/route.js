@@ -27,7 +27,8 @@ import { preprocessAnimalData } from '@/lib/data_preprocess';
  *         description: Failed to preprocess animal data
  */
 
-export async function GET(_, { params }) {
+export async function GET(_, context) {
+  const params = await context.params;
     
     try {
         const { id } = params; // Extract the ID

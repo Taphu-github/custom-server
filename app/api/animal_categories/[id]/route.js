@@ -85,7 +85,8 @@ import animal_category from "@/models/animal_category";
  *         description: Animal category not found
  */
 
-export async function GET(_, { params }) {
+export async function GET(_, context) {
+  const params = await context.params;
     try {
         await connectToMongoDB();
         const ani_cat = await animal_category.findById(params.id);
@@ -110,7 +111,8 @@ export async function GET(_, { params }) {
     }
 }
 
-export async function PATCH(req, { params }) {
+export async function PATCH(req, context) {
+  const params = await context.params;
     try {
       await connectToMongoDB();
   
@@ -151,7 +153,8 @@ export async function PATCH(req, { params }) {
   }
   
 
-export async function DELETE(_, { params }) {
+export async function DELETE(_, context) {
+  const params = await context.params;
     
     try {
         await connectToMongoDB();

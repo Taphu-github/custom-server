@@ -30,7 +30,8 @@ import user from "@/models/user";
  *       404:
  *         description: User not found
  */
-export async function PATCH(req, { params }) {
+export async function PATCH(req, context) {
+  const params = await context.params;
   try {
     await connectToMongoDB();
     const { id } = params;

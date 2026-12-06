@@ -3,7 +3,8 @@ import { connectToMongoDB } from "@/lib/mongodb";
 import AddonCategory from "@/models/item_category";
 
 // GET category by id
-export async function GET(request, { params }) {
+export async function GET(request, context) {
+  const params = await context.params;
   try {
     const { id } = params;
     await connectToMongoDB();
@@ -24,7 +25,8 @@ export async function GET(request, { params }) {
 }
 
 // PATCH update category
-export async function PATCH(request, { params }) {
+export async function PATCH(request, context) {
+  const params = await context.params;
   try {
     const { id } = params;
     const body = await request.json();
@@ -48,7 +50,8 @@ export async function PATCH(request, { params }) {
 }
 
 // DELETE category
-export async function DELETE(request, { params }) {
+export async function DELETE(request, context) {
+  const params = await context.params;
   try {
     const { id } = params;
 

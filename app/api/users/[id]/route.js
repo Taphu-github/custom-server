@@ -153,7 +153,8 @@ import device_owner from "@/models/device_owner";
  *                   example: "User {id} not found"
  */
 
-export async function GET(_, { params }) {
+export async function GET(_, context) {
+  const params = await context.params;
   try {
     await connectToMongoDB();
     const u = await user.findById(params.id);
@@ -183,7 +184,8 @@ export async function GET(_, { params }) {
   }
 }
 
-export async function PATCH(req, { params }) {
+export async function PATCH(req, context) {
+  const params = await context.params;
   try {
     await connectToMongoDB();
 
@@ -228,7 +230,8 @@ export async function PATCH(req, { params }) {
   }
 }
 
-export async function DELETE(req, { params }) {
+export async function DELETE(req, context) {
+  const params = await context.params;
   try {
     await connectToMongoDB();
     const { id } = params;

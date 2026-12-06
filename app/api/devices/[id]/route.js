@@ -72,7 +72,8 @@ import device_owner from "@/models/device_owner";
  *         description: Device not found or deletion failed
  */
 
-export async function GET(_, { params }) {
+export async function GET(_, context) {
+  const params = await context.params;
   try {
     await connectToMongoDB();
     const dev = await Device.findById(params.id);
@@ -102,7 +103,8 @@ export async function GET(_, { params }) {
   }
 }
 
-export async function PATCH(req, { params }) {
+export async function PATCH(req, context) {
+  const params = await context.params;
   try {
     const { id } = params;
     await connectToMongoDB();
@@ -138,7 +140,8 @@ export async function PATCH(req, { params }) {
   }
 }
 
-export async function DELETE(req, { params }) {
+export async function DELETE(req, context) {
+  const params = await context.params;
   try {
     await connectToMongoDB();
     const { id } = params;
