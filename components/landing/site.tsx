@@ -373,7 +373,7 @@ function usePreloadPhotos() {
 // visible screen are animated, so nothing that is already on screen ever disappears.
 const REVEAL = "main .card, main .feature, main .group, main .member, main .partner, main .h2, main .hn li, main .ns, main .nf-feature, main .road-item, main .ps-card, main .site-node, main .hw-step, main .arch-fig, main .tm-head, main .about-top, main .pill-list li";
 
-function usePageMotion(rootRef: RefObject<HTMLDivElement>) {
+function usePageMotion(rootRef: RefObject<HTMLDivElement | null>) {
   const pathname = usePathname();
   const [showTop, setShowTop] = useState(false);
 
