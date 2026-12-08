@@ -37,7 +37,11 @@ const CSS = `
 
 /* featured (latest) story */
 .dz .nf-feature { display:grid; grid-template-columns:minmax(0,1fr); background:#fff; border:1px solid var(--dz-line); border-radius:20px; overflow:hidden; scroll-margin-top:24px; }
-@media (min-width: 900px) { .dz .nf-feature { grid-template-columns:300px minmax(0,1fr); } .dz .nf-feature.has-img { grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); } }
+@media (min-width: 900px) { .dz .nf-feature { grid-template-columns:300px minmax(0,1fr); } .dz .nf-feature.has-img { grid-template-columns:minmax(0,1fr); } }
+/* when the story has a picture: one column, like the stories below (title, picture, text) */
+.dz .nf-feature.has-img .nf-main { gap:14px; }
+.dz .nf-latest { font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#15803D; }
+.dz .nf-img { width:100%; max-width:820px; height:auto; display:block; border-radius:14px; }
 /* when the story has a picture, it replaces the dark green panel */
 .dz .nf-side.img { position:relative; padding:0; background:var(--dz-dark); justify-content:flex-start; gap:0; }
 .dz .nf-side.img .pic { width:100%; aspect-ratio:718/405; background-size:cover; background-position:center; }
@@ -130,9 +134,25 @@ function FeaturedStory(props: StoryPartsProps) {
   return (
     <article className={`nf-feature${item.image ? " has-img" : ""}`} id={item.id} aria-labelledby={`${item.id}-title`}>
       {item.image ? (
-        <div className="nf-side img">
-          <div className="pic" style={{ backgroundImage: `url(${item.image})` }} role="img" aria-label={item.title} />
-          <div className="over">
+        <div className="nf-main">
+          <div className="ns-meta">
+            <span className="nf-latest">Latest</span>
+            <span className="ns-tag">{item.category}</span>
+            <time>{item.date}</time>
+            <span className="ns-place">
+              <PinIcon /> {item.place}
+            </span>
+          </div>
+          <h2 id={`${item.id}-title`}>{item.title}</h2>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="nf-img" src={item.image} alt={item.title} />
+          <p className="ns-lead">{item.lead}</p>
+          <Facts item={item} />
+          <MoreText {...props} />
+        </div>
+      ) : (
+        <>
+          <div className="nf-side">
             <span className="label">Latest</span>
             <span className="ns-tag">{item.category}</span>
             <time className="date">{item.date}</time>
@@ -140,23 +160,14 @@ function FeaturedStory(props: StoryPartsProps) {
               <PinIcon /> {item.place}
             </span>
           </div>
-        </div>
-      ) : (
-        <div className="nf-side">
-          <span className="label">Latest</span>
-          <span className="ns-tag">{item.category}</span>
-          <time className="date">{item.date}</time>
-          <span className="place">
-            <PinIcon /> {item.place}
-          </span>
-        </div>
+          <div className="nf-main">
+            <h2 id={`${item.id}-title`}>{item.title}</h2>
+            <p className="ns-lead">{item.lead}</p>
+            <Facts item={item} />
+            <MoreText {...props} />
+          </div>
+        </>
       )}
-      <div className="nf-main">
-        <h2 id={`${item.id}-title`}>{item.title}</h2>
-        <p className="ns-lead">{item.lead}</p>
-        <Facts item={item} />
-        <MoreText {...props} />
-      </div>
     </article>
   );
 }
