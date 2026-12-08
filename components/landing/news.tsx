@@ -1,7 +1,7 @@
 "use client";
 
 // /news — DakzinAI project news & updates. Stories are edited in ./news-content.ts.
-// Layout: the latest story is featured at the top; the rest are grouped by year on a timeline.
+// Layout: all stories are grouped by year on a timeline; the newest one is marked "Latest".
 
 import { useEffect, useState } from "react";
 import { SiteShell, PageHero, CtaBand, MoreLink } from "./site";
@@ -61,6 +61,8 @@ const CSS = `
 /* year timeline */
 .dz .ny { display:grid; grid-template-columns:minmax(0,1fr); gap:12px 40px; margin-top:56px; }
 @media (min-width: 900px) { .dz .ny { grid-template-columns:140px minmax(0,1fr); } }
+.dz .ny:first-of-type { margin-top:0; }
+.dz .ns.latest { border-color:#86EFAC; box-shadow:0 10px 30px rgba(20,83,45,.08); }
 .dz .ny-year { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(32px, 4vw, 48px); line-height:1; color:var(--dz-brand-text); }
 @media (min-width: 900px) { .dz .ny-year { position:sticky; top:24px; align-self:start; } }
 .dz .ny-list { list-style:none; margin:0; padding:0 0 0 28px; border-left:3px solid #BBF7D0; display:flex; flex-direction:column; gap:20px; }
@@ -95,6 +97,7 @@ interface StoryPartsProps {
   item: NewsItem;
   open: boolean;
   onToggle: () => void;
+  latest?: boolean;
 }
 
 function Facts({ item }: { item: NewsItem }) {
@@ -129,54 +132,12 @@ function MoreText({ item, open, onToggle }: StoryPartsProps) {
   );
 }
 
-function FeaturedStory(props: StoryPartsProps) {
-  const { item } = props;
-  return (
-    <article className={`nf-feature${item.image ? " has-img" : ""}`} id={item.id} aria-labelledby={`${item.id}-title`}>
-      {item.image ? (
-        <div className="nf-main">
-          <div className="ns-meta">
-            <span className="nf-latest">Latest</span>
-            <span className="ns-tag">{item.category}</span>
-            <time>{item.date}</time>
-            <span className="ns-place">
-              <PinIcon /> {item.place}
-            </span>
-          </div>
-          <h2 id={`${item.id}-title`}>{item.title}</h2>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="nf-img" src={item.image} alt={item.title} />
-          <p className="ns-lead">{item.lead}</p>
-          <Facts item={item} />
-          <MoreText {...props} />
-        </div>
-      ) : (
-        <>
-          <div className="nf-side">
-            <span className="label">Latest</span>
-            <span className="ns-tag">{item.category}</span>
-            <time className="date">{item.date}</time>
-            <span className="place">
-              <PinIcon /> {item.place}
-            </span>
-          </div>
-          <div className="nf-main">
-            <h2 id={`${item.id}-title`}>{item.title}</h2>
-            <p className="ns-lead">{item.lead}</p>
-            <Facts item={item} />
-            <MoreText {...props} />
-          </div>
-        </>
-      )}
-    </article>
-  );
-}
-
 function Story(props: StoryPartsProps) {
   const { item } = props;
   return (
-    <article className="ns" id={item.id} aria-labelledby={`${item.id}-title`}>
+    <article className={`ns${props.latest ? " latest" : ""}`} id={item.id} aria-labelledby={`${item.id}-title`}>
       <div className="ns-meta">
+        {props.latest && <span className="nf-latest">Latest</span>}
         <span className="ns-tag">{item.category}</span>
         <time>{item.date}</time>
         <span className="ns-place">
@@ -213,10 +174,10 @@ export function NewsPage() {
     });
 
   const shown = filter === "All" ? NEWS_ITEMS : NEWS_ITEMS.filter((n) => n.category === filter);
-  const [featured, ...rest] = shown;
+  const latestId = shown[0]?.id;
 
   const groups = new Map<number, NewsItem[]>();
-  rest.forEach((n) => groups.set(n.year, [...(groups.get(n.year) ?? []), n]));
+  shown.forEach((n) => groups.set(n.year, [...(groups.get(n.year) ?? []), n]));
   const years = Array.from(groups.entries());
 
   const counts = (c: NewsCategory | "All") => (c === "All" ? NEWS_ITEMS.length : NEWS_ITEMS.filter((n) => n.category === c).length);
@@ -239,19 +200,17 @@ export function NewsPage() {
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
 
       <section className="wrap block">
-        {!featured ? (
+        {shown.length === 0 ? (
           <p className="n-empty">No updates in this category yet.</p>
         ) : (
           <>
-            <FeaturedStory item={featured} open={openIds.has(featured.id)} onToggle={() => toggle(featured.id)} />
-
             {years.map(([year, items]) => (
               <section className="ny" key={year} aria-label={`${year} news`}>
                 <h2 className="ny-year">{year}</h2>
                 <ol className="ny-list">
                   {items.map((n) => (
                     <li key={n.id}>
-                      <Story item={n} open={openIds.has(n.id)} onToggle={() => toggle(n.id)} />
+                      <Story item={n} latest={n.id === latestId} open={openIds.has(n.id)} onToggle={() => toggle(n.id)} />
                     </li>
                   ))}
                 </ol>
