@@ -3,7 +3,7 @@
 // /news — DakzinAI project news & updates. Stories are edited in ./news-content.ts.
 // Layout: all stories are grouped by year on a timeline; the newest one is marked "Latest".
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { SiteShell, PageHero, CtaBand, MoreLink } from "./site";
 import { NEWS_INTRO, NEWS_ITEMS, NEWS_CATEGORIES, type NewsCategory, type NewsItem } from "./news-content";
@@ -24,9 +24,10 @@ const CSS = `
 .dz .ns-lead { margin:0; color:var(--dz-ink); }
 .dz .ns-body p { margin:0 0 12px; color:var(--dz-muted); }
 .dz .ns-body p:last-child { margin-bottom:0; }
-.dz .ns-facts { margin:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px; background:var(--dz-line);
+/* info boxes flow to fill each row (1, 2 or 4 per row), so there are never empty cells */
+.dz .ns-facts { margin:0; display:flex; flex-wrap:wrap; background:var(--dz-alt);
                 border:1px solid var(--dz-line); border-radius:12px; overflow:hidden; }
-.dz .ns-facts div { background:var(--dz-alt); padding:12px 14px; }
+.dz .ns-facts div { flex:1 1 220px; background:var(--dz-alt); padding:12px 14px; border-right:1px solid var(--dz-line); border-bottom:1px solid var(--dz-line); margin:0 -1px -1px 0; }
 .dz .ns-facts dt { font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--dz-brand-text); margin:0 0 2px; }
 .dz .ns-facts dd { margin:0; font-size:15px; font-weight:600; color:var(--dz-ink); line-height:1.4; }
 .dz .ns-toggle { align-self:flex-start; display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0; border:0; background:none;
@@ -38,8 +39,16 @@ const CSS = `
 .dz .ns-img { width:auto; max-width:100%; height:240px; object-fit:cover; border-radius:12px; display:block; }
 /* when "Read full story" is open, show the whole picture (no cropping) */
 .dz .ns.open .ns-img { width:auto; max-width:100%; height:auto; aspect-ratio:auto; object-fit:contain; }
-.dz .ns-zoom { display:block; width:fit-content; max-width:100%; padding:0; border:0; background:none; cursor:zoom-in; border-radius:12px; position:relative; }
-.dz .ns-zoom::after { content:"⤢ View full image"; position:absolute; right:10px; bottom:10px; font-size:12.5px; font-weight:600; color:#fff;
+/* photo + info table side by side; the table drops below when the photo fills the row (and on phones) */
+.dz .ns-media { display:flex; flex-wrap:wrap; gap:16px; align-items:stretch; }
+.dz .ns-media > .ns-facts { flex:1 1 300px; align-content:stretch; }
+.dz .ns-zoom { display:block; flex:0 1 auto; width:fit-content; max-width:100%; padding:0; border:0; background:none; cursor:zoom-in;
+  border-radius:12px; position:relative; overflow:hidden; }
+.dz .ns-zoom .ns-img { border-radius:0; }
+/* very wide pictures (e.g. two photos side by side) stretch across the full width */
+.dz .ns-media.wide > .ns-zoom { width:100%; }
+.dz .ns-media.wide .ns-img { width:100%; height:auto; }
+.dz .ns-zoom::after { content:"⤢ View full image"; position:absolute; z-index:2; right:10px; bottom:10px; font-size:12.5px; font-weight:600; color:#fff;
   background:rgba(0,0,0,.55); padding:4px 10px; border-radius:999px; opacity:0; transition:opacity .2s; }
 .dz .ns-zoom:hover::after, .dz .ns-zoom:focus-visible::after { opacity:1; }
 @media (hover: none) { .dz .ns-zoom::after { opacity:1; } }
@@ -80,15 +89,17 @@ const CSS = `
 .dz .ny { display:grid; grid-template-columns:minmax(0,1fr); gap:12px 40px; margin-top:56px; }
 @media (min-width: 900px) { .dz .ny { grid-template-columns:140px minmax(0,1fr); } }
 .dz .ny:first-of-type { margin-top:0; }
-.dz .ns.latest { border-color:#86EFAC; box-shadow:0 10px 30px rgba(20,83,45,.08); }
+.dz .ns.latest { border-color:#86EFAC; border-top-color:#16A34A; box-shadow:0 12px 34px rgba(20,83,45,.12); }
 .dz .ny-year { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(32px, 4vw, 48px); line-height:1; color:var(--dz-brand-text); }
 @media (min-width: 900px) { .dz .ny-year { position:sticky; top:24px; align-self:start; } }
-.dz .ny-list { list-style:none; margin:0; padding:0 0 0 28px; border-left:3px solid #BBF7D0; display:flex; flex-direction:column; gap:20px; }
+.dz .ny-list { list-style:none; margin:0; padding:0 0 0 28px; border-left:3px solid #BBF7D0; display:flex; flex-direction:column; gap:36px; }
 .dz .ny-list > li { position:relative; }
 @media (max-width: 640px) { .dz .ny-list { padding-left:18px; } .dz .ny-list > li::before { left:-27px; width:13px; height:13px; } .dz .ns { padding:18px; } .dz .ns-img { width:100%; height:auto; aspect-ratio:auto; } .dz .ns-zoom { width:100%; } }
 .dz .ny-list > li::before { content:""; position:absolute; left:-37px; top:26px; width:15px; height:15px; border-radius:50%; background:var(--dz-primary); box-shadow:0 0 0 4px var(--dz-bg); }
-.dz .ns { background:#fff; border:1px solid var(--dz-line); border-radius:16px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; scroll-margin-top:24px; }
-.dz .ns h3 { margin:0; font-size:22px; line-height:1.25; }
+/* each story is a clearly separate card: green accent on top, soft shadow */
+.dz .ns { background:#fff; border:1px solid #D7E5DC; border-top:4px solid #16A34A; border-radius:16px; padding:24px 26px; display:flex; flex-direction:column; gap:14px; scroll-margin-top:24px;
+  box-shadow:0 6px 22px rgba(20,83,45,.07); }
+.dz .ns h3 { margin:0; font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(22px, 2.2vw, 27px); line-height:1.22; color:#0B2A17; letter-spacing:-.01em; }
 .dz .ns:target, .dz .nf-feature:target { outline:3px solid #86EFAC; outline-offset:2px; }
 
 .dz .n-empty { color:var(--dz-muted); }
@@ -153,6 +164,14 @@ function MoreText({ item, open, onToggle }: StoryPartsProps) {
 
 function Story(props: StoryPartsProps) {
   const { item } = props;
+  // A picture more than twice as wide as it is tall (two photos side by side) fills the full width.
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const [wide, setWide] = useState(false);
+  const checkWide = () => {
+    const img = imgRef.current;
+    if (img && img.naturalWidth) setWide(img.naturalWidth / img.naturalHeight > 2);
+  };
+  useEffect(checkWide, [item.image]);
   return (
     <article className={`ns${props.latest ? " latest" : ""}${props.open ? " open" : ""}`} id={item.id} aria-labelledby={`${item.id}-title`}>
       <div className="ns-meta">
@@ -164,14 +183,18 @@ function Story(props: StoryPartsProps) {
         </span>
       </div>
       <h3 id={`${item.id}-title`}>{item.title}</h3>
-      {item.image && (
+      {item.image ? (
+        <div className={`ns-media${wide ? " wide" : ""}`}>
         <button type="button" className="ns-zoom" onClick={() => props.onZoom?.(item.image!, item.title)} aria-label={`View full image: ${item.title}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="ns-img" src={item.image} alt="" />
+          <img ref={imgRef} className="ns-img" src={item.image} alt="" onLoad={checkWide} />
         </button>
+        <Facts item={item} />
+        </div>
+      ) : (
+        <Facts item={item} />
       )}
       <p className="ns-lead">{item.lead}</p>
-      <Facts item={item} />
       <MoreText {...props} />
     </article>
   );
