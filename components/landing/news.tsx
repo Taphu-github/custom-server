@@ -34,10 +34,11 @@ const CSS = `
 .dz .ns-toggle:hover { text-decoration:underline; text-underline-offset:4px; }
 .dz .ns-toggle svg { transition:transform .2s; }
 .dz .ns-toggle[aria-expanded="true"] svg { transform:rotate(180deg); }
-.dz .ns-img { width:100%; height:240px; object-fit:cover; border-radius:12px; display:block; }
+/* photos are never enlarged beyond their real size, so they stay sharp */
+.dz .ns-img { width:auto; max-width:100%; height:240px; object-fit:cover; border-radius:12px; display:block; }
 /* when "Read full story" is open, show the whole picture (no cropping) */
-.dz .ns.open .ns-img { width:100%; height:auto; aspect-ratio:auto; object-fit:contain; }
-.dz .ns-zoom { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; border-radius:12px; position:relative; }
+.dz .ns.open .ns-img { width:auto; max-width:100%; height:auto; aspect-ratio:auto; object-fit:contain; }
+.dz .ns-zoom { display:block; width:fit-content; max-width:100%; padding:0; border:0; background:none; cursor:zoom-in; border-radius:12px; position:relative; }
 .dz .ns-zoom::after { content:"⤢ View full image"; position:absolute; right:10px; bottom:10px; font-size:12.5px; font-weight:600; color:#fff;
   background:rgba(0,0,0,.55); padding:4px 10px; border-radius:999px; opacity:0; transition:opacity .2s; }
 .dz .ns-zoom:hover::after, .dz .ns-zoom:focus-visible::after { opacity:1; }
@@ -84,7 +85,7 @@ const CSS = `
 @media (min-width: 900px) { .dz .ny-year { position:sticky; top:24px; align-self:start; } }
 .dz .ny-list { list-style:none; margin:0; padding:0 0 0 28px; border-left:3px solid #BBF7D0; display:flex; flex-direction:column; gap:20px; }
 .dz .ny-list > li { position:relative; }
-@media (max-width: 640px) { .dz .ny-list { padding-left:18px; } .dz .ny-list > li::before { left:-27px; width:13px; height:13px; } .dz .ns { padding:18px; } .dz .ns-img { height:auto; aspect-ratio:16/10; } }
+@media (max-width: 640px) { .dz .ny-list { padding-left:18px; } .dz .ny-list > li::before { left:-27px; width:13px; height:13px; } .dz .ns { padding:18px; } .dz .ns-img { width:100%; height:auto; aspect-ratio:auto; } .dz .ns-zoom { width:100%; } }
 .dz .ny-list > li::before { content:""; position:absolute; left:-37px; top:26px; width:15px; height:15px; border-radius:50%; background:var(--dz-primary); box-shadow:0 0 0 4px var(--dz-bg); }
 .dz .ns { background:#fff; border:1px solid var(--dz-line); border-radius:16px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; scroll-margin-top:24px; }
 .dz .ns h3 { margin:0; font-size:22px; line-height:1.25; }
