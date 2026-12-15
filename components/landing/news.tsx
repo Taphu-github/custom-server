@@ -4,6 +4,7 @@
 // Layout: all stories are grouped by year on a timeline; the newest one is marked "Latest".
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { SiteShell, PageHero, CtaBand, MoreLink } from "./site";
 import { NEWS_INTRO, NEWS_ITEMS, NEWS_CATEGORIES, type NewsCategory, type NewsItem } from "./news-content";
 
@@ -34,6 +35,22 @@ const CSS = `
 .dz .ns-toggle svg { transition:transform .2s; }
 .dz .ns-toggle[aria-expanded="true"] svg { transform:rotate(180deg); }
 .dz .ns-img { width:100%; height:240px; object-fit:cover; border-radius:12px; display:block; }
+/* when "Read full story" is open, show the whole picture (no cropping) */
+.dz .ns.open .ns-img { width:100%; height:auto; aspect-ratio:auto; object-fit:contain; }
+.dz .ns-zoom { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; border-radius:12px; position:relative; }
+.dz .ns-zoom::after { content:"⤢ View full image"; position:absolute; right:10px; bottom:10px; font-size:12.5px; font-weight:600; color:#fff;
+  background:rgba(0,0,0,.55); padding:4px 10px; border-radius:999px; opacity:0; transition:opacity .2s; }
+.dz .ns-zoom:hover::after, .dz .ns-zoom:focus-visible::after { opacity:1; }
+@media (hover: none) { .dz .ns-zoom::after { opacity:1; } }
+/* full-image viewer */
+.lb { position:fixed; top:0; left:0; width:100vw; height:100vh; height:100dvh; z-index:2147483000; box-sizing:border-box; font-family:inherit; background:rgba(5,12,8,.95); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center;
+  padding:56px 16px 24px; animation:lb-in .2s ease; cursor:zoom-out; }
+.lb img { display:block; max-width:min(100%, 1400px); max-height:100%; width:auto; height:auto; object-fit:contain; border-radius:10px; box-shadow:0 20px 60px rgba(0,0,0,.5); cursor:default; }
+.lb-close { position:absolute; top:12px; right:14px; width:42px; height:42px; border-radius:50%; border:0; background:rgba(255,255,255,.15);
+  color:#fff; font-size:26px; line-height:1; cursor:pointer; }
+.lb-close:hover { background:rgba(255,255,255,.3); }
+.lb-cap { position:absolute; left:16px; right:70px; top:20px; color:#E5E7EB; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+@keyframes lb-in { from { opacity:0; } to { opacity:1; } }
 
 /* featured (latest) story */
 .dz .nf-feature { display:grid; grid-template-columns:minmax(0,1fr); background:#fff; border:1px solid var(--dz-line); border-radius:20px; overflow:hidden; scroll-margin-top:24px; }
@@ -98,6 +115,7 @@ interface StoryPartsProps {
   open: boolean;
   onToggle: () => void;
   latest?: boolean;
+  onZoom?: (src: string, title: string) => void;
 }
 
 function Facts({ item }: { item: NewsItem }) {
@@ -135,7 +153,7 @@ function MoreText({ item, open, onToggle }: StoryPartsProps) {
 function Story(props: StoryPartsProps) {
   const { item } = props;
   return (
-    <article className={`ns${props.latest ? " latest" : ""}`} id={item.id} aria-labelledby={`${item.id}-title`}>
+    <article className={`ns${props.latest ? " latest" : ""}${props.open ? " open" : ""}`} id={item.id} aria-labelledby={`${item.id}-title`}>
       <div className="ns-meta">
         {props.latest && <span className="nf-latest">Latest</span>}
         <span className="ns-tag">{item.category}</span>
@@ -145,7 +163,12 @@ function Story(props: StoryPartsProps) {
         </span>
       </div>
       <h3 id={`${item.id}-title`}>{item.title}</h3>
-      {item.image && <img className="ns-img" src={item.image} alt="" />}
+      {item.image && (
+        <button type="button" className="ns-zoom" onClick={() => props.onZoom?.(item.image!, item.title)} aria-label={`View full image: ${item.title}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="ns-img" src={item.image} alt="" />
+        </button>
+      )}
       <p className="ns-lead">{item.lead}</p>
       <Facts item={item} />
       <MoreText {...props} />
@@ -156,6 +179,17 @@ function Story(props: StoryPartsProps) {
 export function NewsPage() {
   const [filter, setFilter] = useState<NewsCategory | "All">("All");
   const [openIds, setOpenIds] = useState<Set<string>>(new Set());
+  const [zoom, setZoom] = useState<{ src: string; title: string } | null>(null);
+
+  // Full-image viewer: Esc closes it, and the page behind does not scroll while it is open.
+  useEffect(() => {
+    if (!zoom) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setZoom(null); };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", onKey); };
+  }, [zoom]);
 
   // Opening /news#some-story expands that story and scrolls to it.
   useEffect(() => {
@@ -210,7 +244,7 @@ export function NewsPage() {
                 <ol className="ny-list">
                   {items.map((n) => (
                     <li key={n.id}>
-                      <Story item={n} latest={n.id === latestId} open={openIds.has(n.id)} onToggle={() => toggle(n.id)} />
+                      <Story item={n} latest={n.id === latestId} open={openIds.has(n.id)} onToggle={() => toggle(n.id)} onZoom={(src, title) => setZoom({ src, title })} />
                     </li>
                   ))}
                 </ol>
@@ -223,6 +257,16 @@ export function NewsPage() {
           <MoreLink href="/milestones">See the project phases in Project milestones</MoreLink>
         </div>
       </section>
+
+      {zoom && createPortal(
+        <div className="lb" role="dialog" aria-modal="true" aria-label={zoom.title} onClick={() => setZoom(null)}>
+          <span className="lb-cap">{zoom.title}</span>
+          <button type="button" className="lb-close" onClick={() => setZoom(null)} aria-label="Close" autoFocus>×</button>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={zoom.src} alt={zoom.title} onClick={(e) => e.stopPropagation()} />
+        </div>,
+        document.body
+      )}
 
       <CtaBand />
     </SiteShell>

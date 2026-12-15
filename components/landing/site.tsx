@@ -138,6 +138,14 @@ const CSS = `
 .dz .card .num { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:40px; color:var(--dz-brand-text); }
 .dz .card h3 { margin:8px 0; font-size:24px; }
 .dz .card p, .dz .feature p { margin:0; color:var(--dz-muted); }
+/* phones: compact step cards, number beside the title */
+@media (max-width: 640px) {
+  .dz .cards { gap:12px; }
+  .dz .cards .card { padding:18px 20px; display:grid; grid-template-columns:44px minmax(0,1fr); column-gap:12px; align-items:baseline; }
+  .dz .cards .card .num { font-size:28px; line-height:1; grid-row:1 / span 2; }
+  .dz .cards .card h3 { margin:0 0 4px; font-size:20px; }
+  .dz .cards .card p { grid-column:2; font-size:15px; line-height:1.5; }
+}
 .dz .sand { background:var(--dz-alt); }
 .dz .features { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:32px 40px; }
 .dz .feature h3 { margin:0 0 6px; font-size:22px; }
